@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GAZA BUG</title>
+  <style>
+    body {
+      background: url('https://files.catbox.moe/wg4lvr.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: lime;
+      font-family: monospace;
+      text-align: center;
+      padding: 30px;
+      transition: all 0.3s ease;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+    }
+    input {
+      width: 250px;
+    }
+    button {
+      background: red;
+      color: white;
+      cursor: pointer;
+    }
+    .box {
+      margin: 30px 0;
+      border-top: 1px dashed #0f0;
+      padding-top: 20px;
+    }
+    .glitch {
+      color: #0f0;
+      font-size: 28px;
+      position: relative;
+      display: inline-block;
+      animation: glitch 1s infinite;
+    }
+    @keyframes glitch {
+      0% { transform: none; }
+      20% { transform: skew(-2deg); }
+      40% { transform: skew(2deg); }
+      60% { transform: skew(-1deg); }
+      80% { transform: skew(1deg); }
+      100% { transform: none; }
+    }
+    .shake { animation: shake 0.5s infinite; }
+    @keyframes shake {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-5px, 5px); }
+      50% { transform: translate(5px, -5px); }
+      75% { transform: translate(-5px, -5px); }
+      100% { transform: translate(5px, 5px); }
+    }
+    .glow { animation: glow 1s infinite alternate; }
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #0f0; }
+      to { text-shadow: 0 0 20px #0f0; }
+    }
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      opacity: 0.8;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="glitch" data-text="💀 GAZA WEB BUG 💀">💀 GAZA WEB BUG 💀</h1>
+
+  <!-- Hack -->
+  <div class="box">
+    <h3>🔥 Hack Sekarang</h3>
+    <input type="text" id="hackInput" placeholder="Masukkan nomor target">
+    <button onclick="runHack(); extraHack(); glowHack(); spamHack();">Hack Sekarang</button>
+  </div>
+
+  <!-- Crash -->
+  <div class="box">
+    <h3>💣 Crash (Freeze)</h3>
+    <input type="text" id="crashInput" placeholder="Masukkan nomor target">
+    <button onclick="runCrash(); flashCrash(); shakeCrash(); flashLoopCrash();">Crash hard</button>
+  </div>
+
+  <!-- Blank -->
+  <div class="box">
+    <h3>🕳️ Blank Layar</h3>
+    <input type="text" id="blankInput" placeholder="Masukkan nomor target">
+    <button onclick="runBlank(); beepBlank(); darkOverlay(); simulateLag();">Layar hitam</button>
+  </div>
+
+  <!-- Invisible -->
+  <div class="box">
+    <h3>👻 Invisible Chat</h3>
+    <input type="text" id="invisInput" placeholder="Masukkan nomor target">
+    <button onclick="runInvis(); logInvis(); ghostEffect(); spamInvisibleText();">Invisible hard</button>
+  </div>
+
+  <!-- Force Close -->
+  <div class="box">
+    <h3>🚫 Force Close</h3>
+    <input type="text" id="closeInput" placeholder="Masukkan nomor target">
+    <button onclick="runForceClose(); animForce(); countdownClose(); rotatePage();">runForceClose</button>
+  </div>
+
+  <script>
+    // === HACK ===
+    function runHack() {
+      const nomor = document.getElementById("hackInput").value;
+      alert("💥 Server GAZA berhasil ditembus!\nTarget: " + nomor);
+
+      // Simulasi API Bug
+      fetch("https://api.fakebug.com/hack?target=" + encodeURIComponent(nomor))
+        .then(() => console.log("📡 API Hack dijalankan"))
+        .catch(() => console.warn("⚠️ Gagal API Hack"));
+    }
+    function extraHack() {
+      const p = document.createElement("p");
+      p.innerText = "🔄 Mengakses server target...";
+      p.style.color = "yellow";
+      document.body.appendChild(p);
+      setTimeout(() => p.innerText = "✅ Akses berhasil!", 2000);
+    }
+    function glowHack() {
+      const input = document.getElementById("hackInput");
+      input.classList.add("glow");
+      setTimeout(() => input.classList.remove("glow"), 2000);
+    }
+    function spamHack() {
+      for (let i = 0; i < 20; i++) {
+        const spam = document.createElement("p");
+        spam.innerText = "🔥 HACKING " + (i + 1);
+        spam.style.color = "lime";
+        document.body.appendChild(spam);
+      }
+    }
+
+    // === CRASH ===
+    function runCrash() {
+      const nomor = document.getElementById("crashInput").value;
+      alert("⚠️ Halaman akan freeze untuk target: " + nomor);
+
+      fetch("https://api.fakebug.com/crash?target=" + encodeURIComponent(nomor))
+        .then(() => console.log("💣 API Crash aktif"))
+        .catch(() => console.warn("⚠️ Gagal API Crash"));
+
+      while (true) {}
+    }
+    function flashCrash() {
+      document.body.style.background = "red";
+    }
+    function shakeCrash() {
+      document.body.classList.add("shake");
+    }
+    function flashLoopCrash() {
+      let i = 0;
+      setInterval(() => {
+        document.body.style.background = (i % 2 === 0) ? "white" : "black";
+        i++;
+      }, 100);
+    }
+
+    // === BLANK ===
+    function runBlank() {
+      const nomor = document.getElementById("blankInput").value;
+      alert("🕳️ Kosongkan layar untuk " + nomor);
+
+      fetch("https://api.fakebug.com/blank?target=" + encodeURIComponent(nomor))
+        .then(() => console.log("🔇 API Blank Layar dipanggil"))
+        .catch(() => console.warn("⚠️ Gagal API Blank"));
+
+      document.body.innerHTML = '';
+    }
+    function beepBlank() {
+      const ctx = new AudioContext();
+      const osc = ctx.createOscillator();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(800, ctx.currentTime);
+      osc.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.2);
+    }
+    function darkOverlay() {
+      const overlay = document.createElement("div");
+      overlay.className = "overlay";
+      document.body.appendChild(overlay);
+    }
+    function simulateLag() {
+      for (let i = 0; i < 100000; i++) {
+        let d = document.createElement("div");
+        d.innerText = "⛔";
+        d.style.display = "none";
+        document.body.appendChild(d);
+      }
+    }
+
+    // === INVISIBLE ===
+    function runInvis() {
+      const nomor = document.getElementById("invisInput").value;
+      alert("👻 Mengirim chat tak terlihat ke: " + nomor);
+
+      fetch("https://api.fakebug.com/invis?target=" + encodeURIComponent(nomor))
+        .then(() => console.log("👻 API Invisible aktif"))
+        .catch(() => console.warn("⚠️ Gagal API Invisible"));
+
+      const chat = document.createElement("p");
+      chat.textContent = " ";
+      chat.style.color = "transparent";
+      document.body.appendChild(chat);
+    }
+    function logInvis() {
+      console.log("💬 Chat tak terlihat dikirim...");
+    }
+    function ghostEffect() {
+      const g = document.createElement("p");
+      g.innerText = "👻 Ghost mode aktif...";
+      g.style.opacity = "0.6";
+      g.style.color = "white";
+      document.body.appendChild(g);
+    }
+    function spamInvisibleText() {
+      for (let i = 0; i < 100; i++) {
+        let ghost = document.createElement("p");
+        ghost.textContent = " ";
+        ghost.style.color = "transparent";
+        document.body.appendChild(ghost);
+      }
+    }
+
+    // === FORCE CLOSE ===
+    function runForceClose() {
+      const nomor = document.getElementById("closeInput").value;
+      alert("❌ Menutup halaman untuk " + nomor);
+
+      fetch("https://api.fakebug.com/close?target=" + encodeURIComponent(nomor))
+        .then(() => console.log("🚫 API Force Close terkirim"))
+        .catch(() => console.warn("⚠️ Gagal API Force Close"));
+
+      location.href = 'data:text/html,FORCE%20CLOSE';
+    }
+    function animForce() {
+      document.body.style.transition = "all 0.5s";
+      document.body.style.opacity = "0";
+    }
+    function countdownClose() {
+      const countdown = document.createElement("p");
+      countdown.innerText = "⏳ Menutup halaman dalam 3...";
+      countdown.style.color = "orange";
+      document.body.appendChild(countdown);
+      let i = 2;
+      const interval = setInterval(() => {
+        countdown.innerText = `⏳ Menutup halaman dalam ${i}...`;
+        if (i === 0) clearInterval(interval);
+        i--;
+      }, 1000);
+    }
+    function rotatePage() {
+      setInterval(() => {
+        document.body.style.transform = `rotate(${Math.random() * 360}deg)`;
+      }, 200);
+    }
+  </script>
+
+</body>
+</html>
